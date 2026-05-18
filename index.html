@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Het – Match 3 Puzzle Game</title>
+  <meta name="description" content="Het – A fun match-3 puzzle game featuring Het! Swap tiles, create combos, and crush your way to the top!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background Particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Main App -->
+  <div class="app">
+
+    <!-- Header -->
+    <header class="game-header">
+      <div class="logo">
+        <span class="logo-icon">😎</span>
+        <h1 class="logo-text">Het</h1>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card" id="scoreCard">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="scoreDisplay">0</span>
+        </div>
+        <div class="stat-card" id="movesCard">
+          <span class="stat-label">Moves</span>
+          <span class="stat-value" id="movesDisplay">30</span>
+        </div>
+        <div class="stat-card" id="levelCard">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="levelDisplay">1</span>
+          <span class="stat-sublabel">/ 100,000</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Goal Banner -->
+    <div class="goal-banner">
+      <span>🎯 Goal: </span>
+      <span id="goalText">Score 1000 points in 30 moves!</span>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-label" id="progressLabel">0 / 1000</span>
+      </div>
+    </div>
+
+    <!-- Game Area -->
+    <main class="game-area">
+      <div class="board-wrapper">
+        <div class="board" id="board"></div>
+        <div class="overlay" id="overlay" style="display:none;">
+          <div class="overlay-card" id="overlayCard">
+            <div class="overlay-icon" id="overlayIcon">🎉</div>
+            <h2 class="overlay-title" id="overlayTitle">Level Complete!</h2>
+            <p class="overlay-msg" id="overlayMsg">You crushed it!</p>
+            <div class="overlay-score">
+              <span class="overlay-score-label">Score</span>
+              <span class="overlay-score-val" id="finalScoreDisplay">0</span>
+            </div>
+            <button class="btn-primary" id="overlayBtn">▶ Next Level</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Panel -->
+      <aside class="side-panel">
+        <!-- Boosters -->
+        <div class="panel-section">
+          <h3 class="panel-title">⚡ Boosters</h3>
+          <div class="boosters-grid">
+            <button class="booster-btn" id="bombBtn" title="Bomb – Clears 3x3 area">
+              <span class="booster-icon">💣</span>
+              <span class="booster-name">Bomb</span>
+              <span class="booster-count" id="bombCount">3</span>
+            </button>
+            <button class="booster-btn" id="rainbowBtn" title="Rainbow – Clears all of one color">
+              <span class="booster-icon">🌈</span>
+              <span class="booster-name">Rainbow</span>
+              <span class="booster-count" id="rainbowCount">2</span>
+            </button>
+            <button class="booster-btn" id="shuffleBtn" title="Shuffle – Reshuffles the board">
+              <span class="booster-icon">🔀</span>
+              <span class="booster-name">Shuffle</span>
+              <span class="booster-count" id="shuffleCount">2</span>
+            </button>
+            <button class="booster-btn" id="hammerBtn" title="Hammer – Removes one candy">
+              <span class="booster-icon">🔨</span>
+              <span class="booster-name">Hammer</span>
+              <span class="booster-count" id="hammerCount">3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="panel-section">
+          <h3 class="panel-title">🧑 Het Tiles</h3>
+          <div class="legend">
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c1);"><img src="images/candy1.png" alt="Het Red"></span><span>Red Het</span></div>
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c2);"><img src="images/candy2.png" alt="Het Yellow"></span><span>Yellow Het</span></div>
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c3);"><img src="images/candy3.png" alt="Het Purple"></span><span>Purple Het</span></div>
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c4);"><img src="images/candy4.png" alt="Het Orange"></span><span>Orange Het</span></div>
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c5);"><img src="images/candy5.png" alt="Het Blue"></span><span>Blue Het</span></div>
+            <div class="legend-item"><span class="candy-preview img-preview" style="background:var(--c6);"><img src="images/candy6.png" alt="Het Pink"></span><span>Pink Het</span></div>
+          </div>
+        </div>
+
+        <!-- How to Play -->
+        <div class="panel-section how-to-play">
+          <h3 class="panel-title">💡 How to Play</h3>
+          <ul>
+            <li>Click two adjacent Hets to swap them</li>
+            <li>Match 3+ in a row to crush them</li>
+            <li>Match 4 = Striped Het ✨</li>
+            <li>Match 5 = Rainbow Het 🌈💥</li>
+            <li>Chain combos for massive points!</li>
+          </ul>
+        </div>
+
+        <!-- Level Jump -->
+        <div class="panel-section level-jump">
+          <h3 class="panel-title">🚀 Jump to Level</h3>
+          <div class="level-jump-row">
+            <input type="number" id="levelJumpInput" class="level-input" min="1" max="100000" placeholder="1–100000" />
+            <button class="btn-jump" id="levelJumpBtn">Go!</button>
+          </div>
+          <p class="level-jump-hint">Enter any level from 1 to 100,000</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Combo Toast -->
+    <div class="combo-toast" id="comboToast"></div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
